@@ -8,12 +8,14 @@ include "koneksi.php";
 
 if(isset($_POST['tambah'])){
     $id_menu = $_POST['id_menu'];
-    $jumlah =$_POST['jumlah'];
+    $jumlah = (int)$_POST['jumlah'];
     
-    $_SESSION['keranjang']=[];
+    if(isset($_SESSION['keranjang'])){
+        $_SESSION['keranjang']=[];
+    }
     
     if(isset($_SESSION['keranjang'][$id_menu])){
-    $_SESSION['keranjang'][$id_menu] += $jumlah;
+        $_SESSION['keranjang'][$id_menu] += $jumlah;
     }else{
         $_SESSION['keranjang'][$id_menu] = $jumlah;
     }
@@ -22,61 +24,62 @@ if(isset($_POST['tambah'])){
     exit;
 }
 
-if(isset($_POST['simpan'])){
-    $id_menu = $_POST['id_menu'];
-    $jumlah =$_POST['jumlah'];
+if(isset($_POST['simpan']) && !empty($_SESSION['keranjang'])){
     $metode = $_POST['metode_pembayaran'];
     $id_karyawan = $_SESSION['id_karyawan'];
 
-    $stmt = mysqli_prepare($koneksi, "SELECT harga FROM menu WHERE id_menu =?");
-    mysqli_stmt_bind_param($stmt, "i", $id_menu);
+    $total =0;
+    $detail =[];
+    foreach($_SESSION['keranjang'] as $id_item =>$qty){
+        $stmt = mysqli_prepare($koneksi, "SELECT harga FROM menu WHERE id_Menu = ?");
+        mysqli_stmt_bind_param($stmt, "i" , $id_item);
+        mysqli_stmt_execute($stmt);
+        $harga = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['harga'];
+
+        $sub = $harga * $qty;
+        $total += $sub;
+        $detail[] = ['id_menu' => $id_item, 'jumlah' => $qty, 'harga' => $harga, 'sub' => $sub];
+    }
+
+       $stmt = mysqli_prepare($koneksi, 
+        "INSERT INTO transaksi (id_karyawan, metode_pembayaran, total_harga) 
+        VALUES (?,?,?)");    
+    mysqli_stmt_bind_param($stmt, "isd" , $id_karyawan, $metode, $total);
     mysqli_stmt_execute($stmt);
-    $harga = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['harga'];
-
-    $subtotal = $harga * $jumlah;
-
-    $stmt = mysqli_prepare($koneksi, "INSERT INTO transaksi (id_karyawan, metode_pembayaran, total_harga) VALUES (?,?,?)");
-    mysqli_stmt_bind_param($stmt, "isd" , $id_karyawan, $metode, $subtotal);
-    mysqli_stmt_execute($stmt);
-
     $id_transaksi = mysqli_insert_id($koneksi);
 
-    $stmt = mysqli_prepare($koneksi, 
-        "INSERT INTO detail_transaksi (id_transaksi, id_menu, jumlah, harga_satuan, subtotal) 
-        VALUES (?,?,?,?,?)");    
-    mysqli_stmt_bind_param($stmt, "iiidd" , $id_transaksi, $id_menu, $jumlah, $harga, $subtotal);
-    mysqli_stmt_execute($stmt);
-
-    header("location: menu.php");
+    foreach ($detail as $d){
+        $stmt = mysqli_Prepare($koneksi, "INSERT INTO detail_transaksi (id_transaksi, id_menu, jumlah, harga_satuan, subtotal)
+        VALUES (?,?,?,?,?)");
+        mysqli_stmt_bind_param($stmt, "iiidd" , $id_transaksi, $d['id_menu'], $d['jumlah'], $d['harga'], $d['sub']);
+        mysqli_stmt_execute($stmt);
+    }
+    
+    unset($_SESSION['keranjang']);
+    header("Location: riwayat.php");
     exit;
+    
 }
 
-if (isset($_POST['kosongkan'])) {
+if(isset($_POST['kosongkan'])){
     unset($_SESSION['keranjang']);
     header("Location: transaksi_baru.php");
     exit;
 }
 
-$menu=mysqli_query($koneksi,"SELECT * FROM menu WHERE status_menu = 'tersedia'");
+$menu = mysqli_query($koneksi, "SELECT * FROM menu WHERE status_menu = 'tersedia'");
+
 $items = [];
 $total = 0;
-
 if (!empty($_SESSION['keranjang'])) {
     foreach ($_SESSION['keranjang'] as $id_item => $qty) {
         $stmt = mysqli_prepare($koneksi, "SELECT nama_menu, harga FROM menu WHERE id_menu = ?");
         mysqli_stmt_bind_param($stmt, "i", $id_item);
         mysqli_stmt_execute($stmt);
         $baris = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-
         $sub = $baris['harga'] * $qty;
         $total += $sub;
-
-        $items[] = [
-            'nama'  => $baris['nama_menu'],
-            'harga' => $baris['harga'],
-            'qty'   => $qty,
-            'sub'   => $sub
-        ];
+        $items[] = ['nama' => $baris['nama_menu'], 'harga' => $baris['harga'], 'qty' => $qty, 'sub' => $sub];
     }
 }
 ?>
@@ -129,7 +132,8 @@ if (!empty($_SESSION['keranjang'])) {
 
         <button type="submit" name="simpan">Simpan Transaksi</button>
         <button type="submit" name="tambah">Tambah ke Keranjang</button>
+
+        </form>
         <form method="POST"><button type="submit" name="kosongkan">Kosongkan Keranjang</button></form>
-    </form>
-</body>
+    </body>
 </html>
