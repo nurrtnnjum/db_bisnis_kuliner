@@ -57,6 +57,7 @@ $query = mysqli_query($koneksi,
             <td><?php echo $row['status_transaksi']; ?></td>
             <td><?php echo $row['total_harga']; ?></td>
             <td>
+                <a href="detail_struk.php?id=<?php echo $row['id_transaksi']; ?>">Lihat</a>
                 <?php if ($row['status_transaksi'] == 'pending') { ?>
                 <form method="POST" style="display: inline;">
                     <input type="hidden" name="id_transaksi" value="<?php echo $row['id_transaksi']; ?>">
