@@ -1,18 +1,18 @@
 <?php
 session_start();
 if(!isset($_SESSION['id_karyawan'])){
-    header("location : login.php")
+    header("location: login.php");
     exit;
 }
 include "koneksi.php";
 
-$id =$_GET[----];
+$id =$_GET['id'];
 
-$stmt = mysqli_prepare($koneksi, "SELECT menu.nama_menu, detail_transaksi.jumlah, detail_transaksi.harga_satuan, detaik_transaksi.subtoal
+$stmt = mysqli_prepare($koneksi, "SELECT menu.nama_menu, detail_transaksi.jumlah, detail_transaksi.harga_satuan, detail_transaksi.subtotal
 FROM detail_transaksi 
-JOIN ____ ON detail_transaksi.id_menu = ----.id_menu
+JOIN menu ON detail_transaksi.id_menu =menu.id_menu
 WHERE detail_transaksi.id_transaksi = ?");
-mysqli_stmt_bind_param(stmt, 'i', $stmt);
+mysqli_stmt_bind_param($stmt, 'i', $id);
 mysqli_stmt_execute($stmt);
 $hasil = mysqli_stmt_get_result($stmt);
 
@@ -37,15 +37,18 @@ $total = 0;
             <th>Jumlah</th>
             <th>Subtotal</th>
         </tr>
-        <?php while($row = mysqli_fetch_assoc($hasil)){$total +=['subtotal'];?>
+        <?php while($row = mysqli_fetch_assoc($hasil)){$total += $row ['subtotal'];?>
         <tr>
             <td><?php echo $row['nama_menu'];?></td>
             <td><?php echo $row['harga_satuan'];?></td>
             <td><?php echo $row['jumlah'];?></td>
             <td><?php echo $row['subtotal'];?></td>
         </tr>
-        
-    }
+        <?php } ?>
+        <tr>
+            <td colspan="3"><b>Total</b></td>
+            <td><b><?php echo $total; ?></b></td>
+        </tr>
     </table>
 </body>
 </html>
