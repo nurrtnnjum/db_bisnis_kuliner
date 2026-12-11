@@ -7,8 +7,8 @@
     <link rel="stylesheet" href="beranda.css">
 </head>
 <body>
-    <header class"navbar">
-        <span class"logo">Rumah Makan Nusantara</span>
+    <header class="navbar">
+        <span class="logo">Rumah Makan Nusantara</span>
         <nav>
             <a href="#">Beranda</a>
             <a href="#menu">Menu</a>
@@ -16,14 +16,14 @@
         </nav>
     </header>
 
-    <section class"hero">
-        <div class"hero-teks">
-            <p class"label">Cita rasa Nusantara</p>
+    <section class="hero">
+        <div class="hero-teks">
+            <p class="label">Cita rasa Nusantara</p>
             <h1>Hangatnya masakan rumah, di tiap piring</h1>
-            <p class "deskripsi">Hidangan Khas dari berbagai penjuru Nusantara, dimasak segar setiap hari.</p>
+            <p class="deskripsi">Hidangan Khas dari berbagai penjuru Nusantara, dimasak segar setiap hari.</p>
             <a href="#menu" class="tombol">Lihat Menu</a>
         </div>
-        <img src=https://i.pinimg.com/1200x/0b/bb/e8/0bbbe8435a1373f6564377a6059cb710.jpg" alt="Hidangan Nusantara">
+        <img class="hero-foto" src="gambar/hero.jpeg" alt="Hidangan Nusantara">
     </section>
 </body>
 </html>
