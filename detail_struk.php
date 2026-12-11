@@ -8,4 +8,44 @@ include "koneksi.php";
 
 $id =$_GET[----];
 
-$stmt = mysqli_prepare($koneksi,)
+$stmt = mysqli_prepare($koneksi, "SELECT menu.nama_menu, detail_transaksi.jumlah, detail_transaksi.harga_satuan, detaik_transaksi.subtoal
+FROM detail_transaksi 
+JOIN ____ ON detail_transaksi.id_menu = ----.id_menu
+WHERE detail_transaksi.id_transaksi = ?");
+mysqli_stmt_bind_param(stmt, 'i', $stmt);
+mysqli_stmt_execute($stmt);
+$hasil = mysqli_stmt_get_result($stmt);
+
+$total = 0;
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Struk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Detail Struk No.<?php echo $id; ?></h1>
+    <p><a href="riwayat.php">Kembali Ke Riwayat</a></p>
+    <table>
+        <tr>
+            <th>Menu</th>
+            <th>Harga Satuan</th>
+            <th>Jumlah</th>
+            <th>Subtotal</th>
+        </tr>
+        <?php while($row = mysqli_fetch_assoc($hasil)){$total +=['subtotal'];?>
+        <tr>
+            <td><?php echo $row['nama_menu'];?></td>
+            <td><?php echo $row['harga_satuan'];?></td>
+            <td><?php echo $row['jumlah'];?></td>
+            <td><?php echo $row['subtotal'];?></td>
+        </tr>
+        
+    }
+    </table>
+</body>
+</html>
