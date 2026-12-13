@@ -1,147 +1,179 @@
-*{ box-sizing: border-box; margin: 0; padding: 0;}
-
-body{
-    font-family: Arial, Helvetica, sans-serif;
-    background-color:#EEF8CD ;
-    color: #1f3d2b ;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-navbar{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 60px;
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #eef8cd;
+  color: #1f3d2b;
 }
 
-.navbar nav a{
-    color: #0B132B;
-    text-decoration: none;
-    margin-left: 24px;
+navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
 }
 
-.logo{ font-size: 24px; font-weight: bold;}
-
-.hero{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 50px;
-    padding: 40px 60px;
-    min-height: 85vh;
+.navbar nav a {
+  color: #0b132b;
+  text-decoration: none;
+  margin-left: 24px;
 }
 
-.hero-teks{ 
-    flex: 1;
-    animation: muncul 1s ease-out;
+.logo {
+  font-size: 24px;
+  font-weight: bold;
 }
 
-.label{
-    letter-spacing: 4px;
-    text-transform: capitalize;
-    font-size: 15px;
-    color: #FF653F;
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  padding: 40px 60px;
+  min-height: 85vh;
 }
 
-.hero-teks h1{
-    font-family: 'Playfair Display', serif;
-    font-size: 50px;
-    line-height: 1.2;
-    margin: 15px 0;
+.hero-teks {
+  flex: 1;
+  animation: muncul 1s ease-out;
 }
 
-.deskripsi{
-    display: inline-block;
-    margin-top: 25px;
-    padding: 12px 29px;
-    max-width: 420px;
-    line-height: 1.6;
-    background-color: #B2BD7E;
-    color: #28301C;
-    text-decoration: none;
-    border-radius: 6px;
+.label {
+  letter-spacing: 4px;
+  text-transform: capitalize;
+  font-size: 15px;
+  color: #ff653f;
 }
 
-.hero-foto{
-    width: 420px;
-    height: 420px;
-    object-fit: cover;
-    border-radius: 50%;
-    animation: melayang 2s ease-in-out infinite;
-    outline: 6px solid rgb(231, 211, 168);
+.hero-teks h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 50px;
+  line-height: 1.2;
+  margin: 15px 0;
 }
 
-.tombol{
-    display: inline-block;
-    margin-top: 24px;
-    padding: 12px 28px;
-    background-color: #ACC5A6;
-    color: #0B132B;
-    text-decoration: none;
-    border-radius: 6px;
+.deskripsi {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 29px;
+  max-width: 420px;
+  line-height: 1.6;
+  background-color: #b2bd7e;
+  color: #28301c;
+  text-decoration: none;
+  border-radius: 6px;
 }
 
-@media (max-width : 800px){
-  .navbar, .hero{padding:20px;}
-  .hero {flex-direction: column-reverse; text-align: center;}
-  .hero-foto h1 {font-size: 36px;}
+.hero-foto {
+  width: 420px;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 50%;
+  animation: melayang 2s ease-in-out infinite;
+  outline: 6px solid rgb(231, 211, 168);
 }
 
-@keyframes muncul{
-    from{opacity: 0; transform: translateY(30px);}
-    to {opacity: 1; transform:translateY(0);}
+.tombol {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 28px;
+  background-color: #acc5a6;
+  color: #0b132b;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+@media (max-width: 800px) {
+  .navbar,
+  .hero {
+    padding: 20px;
+  }
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  .hero-foto h1 {
+    font-size: 36px;
+  }
+}
+
+@keyframes muncul {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes melayang {
-    0%   { transform: translateY(0); }
-    50%  { transform: translateY(-40px); }
-    100% { transform: translateY(0); }
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-40px);
+  }
+  100% {
+    transform: translateY(0);
+  }
 }
 
-html{scroll-behavior: smooth;}
-
-.bagian-menu{ padding: 40px 60px 60px;}
-
-.bagian-menu h2{
-    font-family: 'Playfair Display',serif;
-    font-size: 36px;
-    margin-bottom: 24px;
+html {
+  scroll-behavior: smooth;
 }
 
-.grid-menu{
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 24px;
+.bagian-menu {
+  padding: 40px 60px 60px;
 }
 
-.kartu{
-    background: #E4EEEA;
-    border-radius: 13px;
-    overflow: hidden;
-    box-shadow: 0 5px 12px rgb(123, 80, 5);
-    transition: transform 0.4s;outline: 3px solid #FBEBDA !important;
-
+.bagian-menu h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  margin-bottom: 24px;
 }
 
-.kartu:hover{ transform: translateY(-8px);}
-
-.kartu img, .tanpa-foto{
-    width: 100%;
-    height: 100px;
-    object-fit: cover;
-    display: block;
-    flex-shrink: 0;
-    outline: 3px solid #AF8EB1 !important;
+.grid-menu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
-.tanpa-foto{ background: #F5F5F0;}
-
-.kartu-isi{
-    padding: 14px 16px;
-    display: block;
-    height: auto;
-    margin: 0;
-    outline: 3px solid #B2BD7E!important;
+.kartu {
+  background: #e4eeea;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 5px 12px rgb(123, 80, 5);
 }
-.kartu-isi h3{font-size: 18px; margin-bottom: 6px;}
-.harga{ color : #023302; font-weight: bold;}
 
+.kartu:hover {
+  transform: translateY(-8px);
+}
+
+.kartu img,
+.tanpa-foto {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  display: block;
+}
+
+.kartu-isi {
+  padding: 14px 16px;
+  display: block;
+  height: auto;
+  margin: 0;
+}
+.kartu-isi h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.harga {
+  color: #023302;
+  font-weight: bold;
+}

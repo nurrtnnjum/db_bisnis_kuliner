@@ -36,9 +36,9 @@ $menu = mysqli_query($koneksi, "SELECT * FROM menu WHERE status_menu = 'tersedia
         <div class="grid-menu">
             <?php while($m =mysqli_fetch_assoc($menu)){?>
                 <div class="kartu">
-                    <?php if (!empty($m['gambar'])){?>
-                        <img src="gambar/<?php echo $m['gambar']; ?>" alt="<?php echo $m['nama_menu'];?>">
-                    <?php} else { ?>
+                    <?php if (!empty($m['gambar'])) { ?>
+                        <img src="gambar/<?php echo $m['gambar']; ?>" alt="<?php echo $m['nama_menu']; ?>">
+                    <?php } else { ?>
                         <div class="tanpa-foto"></div>
                     <?php } ?>
                     <div class="kartu-isi">
