@@ -32,3 +32,36 @@ tr:nth-child(even){
 tr:hover{
     background: color #c0c0c0; ;
 }
+
+.form-menu label{
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+}
+
+.form-menu label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+}
+.form-menu input[type="text"],
+.form-menu input[type="number"],
+.form-menu select,
+.form-menu textarea {
+    width: 100%;
+    max-width: 360px;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #b7c9a0;
+    border-radius: 6px;
+    font-family: inherit;
+}
+.form-menu button {
+    margin-top: 20px;
+    padding: 10px 24px;
+    background-color: #1f3d2b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}

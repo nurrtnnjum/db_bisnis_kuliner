@@ -16,7 +16,7 @@ if(isset($_POST['simpan'])){
     $gambar = null;
 
     if(!empty($_FILES['gambar']['name'])){
-        $ext = strtolower(pathinfo($_FILES['gambar']['name'], PATHINFO_EXENTION));
+        $ext = strtolower(pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION));
         $boleh =['jpg','jpeg','png','webp'];
 
         if (in_array($ext,$boleh)){
@@ -51,7 +51,7 @@ $kategori = mysqli_query($koneksi, "SELECT * FROM kategori");
 </head>
 <body>
     <h1>Tambah Menu</h1>
-    <form method="POST" enctype="multipart/form-data">
+    <form method="POST" enctype="multipart/form-data" class="form-menu">
         <label>kategori</label><br>
         <select name="id_kategori">
             <?php while ($k= mysqli_fetch_assoc($kategori)){?>
@@ -62,13 +62,13 @@ $kategori = mysqli_query($koneksi, "SELECT * FROM kategori");
         </select><br><br>
 
         <label>Nama Menu</label><br>
-        <input type="text" name="nama_menu"><br><br>
+        <input type="text" name="nama_menu" required><br><br>
 
         <label>Deskripsi</label><br>
         <textarea name="deskripsi" ></textarea><br><br>
 
         <label>Harga</label>
-        <input type="number" name="harga"><br><br>
+        <input type="number" name="harga" min="1" required><br><br>
 
         <label>Status</label>
         <select name="status_menu">
