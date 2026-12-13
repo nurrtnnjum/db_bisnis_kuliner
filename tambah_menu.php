@@ -13,12 +13,24 @@ if(isset($_POST['simpan'])){
     $harga = $_POST['harga'];
     $status_menu = $_POST['status_menu'];
 
-    $stmt = mysqli_prepare($koneksi, 
-        "INSERT INTO menu (id_kategori, nama_menu, deskripsi, harga, status_menu) 
-        VALUES (?, ?, ?, ?, ?)");
+    $gambar = null;
 
-    mysqli_stmt_bind_param($stmt, "issds",
-        $id_kategori, $nama_menu, $deskripsi, $harga, $status_menu);
+    if(!empty($_FILES['gambar']['name'])){
+        $ext = strtolower(pathinfo($_FILES['gambar']['name'], PATHINFO_EXENTION));
+        $boleh =['jpg','jpeg','png','webp'];
+
+        if (in_array($ext,$boleh)){
+            $gambar = time() . "_" . bin2hex(random_bytes(4)) . "." . $ext;
+            move_uploaded_file($_FILES['gambar']['tmp_name'],"gambar/" . $gambar);
+        }
+    }
+
+    $stmt = mysqli_prepare($koneksi, 
+        "INSERT INTO menu (id_kategori, nama_menu, deskripsi, harga, status_menu, gambar) 
+        VALUES (?, ?, ?, ?, ?, ?)");
+
+    mysqli_stmt_bind_param($stmt, "issdss",
+        $id_kategori, $nama_menu, $deskripsi, $harga, $status_menu, $gambar);
 
     mysqli_stmt_execute($stmt);
 
@@ -39,7 +51,7 @@ $kategori = mysqli_query($koneksi, "SELECT * FROM kategori");
 </head>
 <body>
     <h1>Tambah Menu</h1>
-    <form method="POST">
+    <form method="POST" enctype="multipart/form-data">
         <label>kategori</label><br>
         <select name="id_kategori">
             <?php while ($k= mysqli_fetch_assoc($kategori)){?>
@@ -64,6 +76,8 @@ $kategori = mysqli_query($koneksi, "SELECT * FROM kategori");
             <option value="habis">Habis</option>
         </select><br><br>
 
+        <label>Foto Menu</label><br>
+        <input type="file" name="gambar" accept="image/*"><br><br>
         <button type="submit" name="simpan">Simpan</button>
     </form>
 </body>
