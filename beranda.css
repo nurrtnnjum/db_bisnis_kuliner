@@ -71,7 +71,7 @@ navbar{
 }
 
 .tombol{
-    display: inline-blok;
+    display: inline-block;
     margin-top: 24px;
     padding: 12px 28px;
     background-color: #ACC5A6;
@@ -88,7 +88,7 @@ navbar{
 
 @keyframes muncul{
     from{opacity: 0; transform: translateY(30px);}
-    to {opacity: 1; transform: (0);}
+    to {opacity: 1; transform:translateY(0);}
 }
 
 @keyframes melayang {
@@ -96,4 +96,52 @@ navbar{
     50%  { transform: translateY(-40px); }
     100% { transform: translateY(0); }
 }
+
+html{scroll-behavior: smooth;}
+
+.bagian-menu{ padding: 40px 60px 60px;}
+
+.bagian-menu h2{
+    font-family: 'Playfair Display',serif;
+    font-size: 36px;
+    margin-bottom: 24px;
+}
+
+.grid-menu{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.kartu{
+    background: #E4EEEA;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 12px rgb(123, 80, 5);
+    transition: transform 0.4s;outline: 3px solid #FBEBDA !important;
+
+}
+
+.kartu:hover{ transform: translateY(-8px);}
+
+.kartu img, .tanpa-foto{
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+    outline: 3px solid #AF8EB1 !important;
+}
+
+.tanpa-foto{ background: #F5F5F0;}
+
+.kartu-isi{
+    padding: 14px 16px;
+    display: block;
+    height: auto;
+    margin: 0;
+    outline: 3px solid #B2BD7E!important;
+}
+.kartu-isi h3{font-size: 18px; margin-bottom: 6px;}
+.harga{ color : #023302; font-weight: bold;}
 
