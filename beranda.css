@@ -30,7 +30,10 @@ navbar{
     min-height: 85vh;
 }
 
-.hero-teks{ flex: 1;}
+.hero-teks{ 
+    flex: 1;
+    animation: muncul 1s ease-out;
+}
 
 .label{
     letter-spacing: 4px;
@@ -63,6 +66,8 @@ navbar{
     height: 420px;
     object-fit: cover;
     border-radius: 50%;
+    animation: melayang 2s ease-in-out infinite;
+    outline: 6px solid rgb(231, 211, 168);
 }
 
 .tombol{
@@ -73,5 +78,22 @@ navbar{
     color: #0B132B;
     text-decoration: none;
     border-radius: 6px;
+}
+
+@media (max-width : 800px){
+  .navbar, .hero{padding:20px;}
+  .hero {flex-direction: column-reverse; text-align: center;}
+  .hero-foto h1 {font-size: 36px;}
+}
+
+@keyframes muncul{
+    from{opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: (0);}
+}
+
+@keyframes melayang {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-40px); }
+    100% { transform: translateY(0); }
 }
 
