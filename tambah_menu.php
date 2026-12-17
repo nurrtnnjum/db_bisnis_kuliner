@@ -1,7 +1,8 @@
 <?php
+
 session_start();
-if (!isset($_SESSION['id_karyawan'])){
-    header("location:login.php");
+if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
+    header("Location: login.php");
     exit;
 }
 
@@ -78,6 +79,16 @@ $kategori = mysqli_query($koneksi, "SELECT * FROM kategori");
 
         <label>Foto Menu</label><br>
         <input type="file" name="gambar" accept="image/*"><br><br>
+        <input type="hidden" name="ganbar_lama" values="<?php echo $menu['gambar'];?>">
+
+        <?php if (!empty($menu['gambar'])) { ?>
+            <label>Foto Sekarang</label><br>
+            <img src="gambar/<?php echo $menu['gambar']; ?>" width="120"><br>
+        <?php } ?>
+
+        <label>Ganti Foto (boleh dikosongkan)</label><br>
+        <input type="file" name="gambar" accept="image/*"><br><br>
+
         <button type="submit" name="simpan">Simpan</button>
     </form>
 </body>

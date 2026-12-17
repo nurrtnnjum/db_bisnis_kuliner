@@ -1,7 +1,12 @@
 <?php
 session_start();
-if (!isset($_SESSION['id_karyawan'])){
-    header("location:login.php");
+
+if(!isset($_SESSION['id_karyawan'])){
+    header("location : login.php");
+    exit;
+}
+if($_SESSION['role']!= 'admin'){
+    header("location : transaksi_baru.php");
     exit;
 }
 
@@ -14,6 +19,18 @@ if(isset($_POST['simpan'])){
     $deskripsi = $_POST['deskripsi'];
     $harga = $_POST['harga'];
     $status_menu = $_POST['status_menu'];
+
+    $gambar=$_POST['gambar_lama'];
+
+    if(!empty($_FILES['gambar']['name'])){
+        $ext =strlower(pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION));
+        $boleh = ['jpg','jpeg','png','webp'];
+
+        if (in_array($ext,$boleh)){
+            $gambar = time() . "_" . bin2hex(random_bytes(4)) . "." . $ext;
+            move_uploaded_file($_FILES['gambar']['tmp_name'], "gambar/" . $gambar);
+        }
+    }
 
     $stmt = mysqli_prepare($koneksi, 
     "UPDATE menu SET id_kategori = ?, nama_menu =?, 

@@ -1,4 +1,10 @@
 <?php
+session_start();
+if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
+    header("Location: login.php");
+    exit;
+}
+
 include "koneksi.php";
 $menu = mysqli_query($koneksi, "SELECT * FROM menu WHERE status_menu = 'tersedia'");
 ?>
