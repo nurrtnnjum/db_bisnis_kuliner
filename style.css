@@ -86,3 +86,63 @@ tr:hover{
     font-size: 32px;
     margin-top: 6px;
 }
+
+.baris-grafik{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;;
+}
+
+.tgl{
+    width: 110px;
+}
+
+.nilai{
+    width: 120px;
+    text-align: right;
+}
+
+.jalur{
+    flex: 1;
+    background: #b7c9a0;
+    border-radius: 6px;
+}
+
+.batang {
+    height: 22px; 
+    background-color:#778873; 
+    border-radius: 6px; 
+    min-width: 4px; }
+
+    .menu-admin{
+        display: flex;
+        gap: 14px 20px;
+        flex-wrap: wrap;
+        padding: 12px 0;
+        background: #527553;
+        margin-bottom: 5px;
+        border-radius: 20px;
+        font-family: 'Fredoka', sans-serif;
+        box-shadow: 0 4px 10px #E4EEEA ;
+        align-items: center;
+        text-shadow: 1px 1px 0 #3C4D3E;
+    }
+
+    .menu-admin a{
+        color: #E4EEEA;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 500;
+        font-family: 'Fredoka', sans-serif;
+        transition: all 0,25s ease;
+        letter-spacing: 0.3px;
+        box-shadow: 0 3px 0 #8D9059;
+    }
+
+    .menu-admin a :hover{
+        background: #b7c9a0;
+        color: #1f3d2b;
+        box-shadow: 0 3px 0 #8D9059;
+        transform: translateY(-2px) scale(1.05);
+    }

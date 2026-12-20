@@ -6,7 +6,7 @@ if(!isset($_SESSION['id_karyawan'])){
 }
 include "koneksi.php";
 
-$id =$_GET['id'];
+$id =$_GET['id'] ?? 0;
 
 $stmt = mysqli_prepare($koneksi, "SELECT menu.nama_menu, detail_transaksi.jumlah, detail_transaksi.harga_satuan, detail_transaksi.subtotal
 FROM detail_transaksi 
@@ -28,8 +28,8 @@ $total = 0;
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <?php include "navbar.php"; ?>
     <h1>Detail Struk No.<?php echo $id; ?></h1>
-    <p><a href="riwayat.php">Kembali Ke Riwayat</a></p>
     <table>
         <tr>
             <th>Menu</th>

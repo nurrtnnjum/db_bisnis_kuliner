@@ -33,8 +33,11 @@ JOIN kategori ON menu.id_kategori = kategori.id_kategori");
     <title>Daftar Menu</title>
     <link rel="stylesheet" href="style.css">
     <a href="transaksi_baru.php">Transaksi Baru</a>
+    <a href="kategori.php">Kategori</a>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <?php include "navbar.php"; ?>
     <h1>Daftar Menu</h1>
     <p>Hallo, <?php echo $_SESSION['nama_karyawan'];?> | <a href="logout.php">Keluar</a></p>
         <table>

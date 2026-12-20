@@ -93,6 +93,7 @@ if (!empty($_SESSION['keranjang'])) {
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <?php include "navbar.php"; ?>
     <h1>Transaksi Baru</h1>
     <?php if (!empty($items)) { ?>
 <table>

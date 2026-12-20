@@ -9,9 +9,9 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
 include"koneksi.php";
 if(isset($_POST['simpan'])){
     $id_kategori = $_POST['id_kategori'];
-    $nama_menu = $_POST['nama_menu'];
-    $deskripsi = $_POST['deskripsi'];
-    $harga = $_POST['harga'];
+    $nama_menu   = $_POST['nama_menu'];
+    $deskripsi   = $_POST['deskripsi'];
+    $harga       = $_POST['harga'];
     $status_menu = $_POST['status_menu'];
 
     $gambar = null;
@@ -51,10 +51,12 @@ $kategori = mysqli_query($koneksi, "SELECT * FROM kategori");
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <?php include "navbar.php"; ?>
     <h1>Tambah Menu</h1>
+
     <form method="POST" enctype="multipart/form-data" class="form-menu">
         <label>kategori</label><br>
-        <select name="id_kategori">
+        <select name="id_kategori" required>
             <?php while ($k= mysqli_fetch_assoc($kategori)){?>
                 <option value="<?php echo $k['id_kategori']; ?>">
                 <?php echo $k['nama_kategori']; ?>
@@ -78,15 +80,6 @@ $kategori = mysqli_query($koneksi, "SELECT * FROM kategori");
         </select><br><br>
 
         <label>Foto Menu</label><br>
-        <input type="file" name="gambar" accept="image/*"><br><br>
-        <input type="hidden" name="ganbar_lama" values="<?php echo $menu['gambar'];?>">
-
-        <?php if (!empty($menu['gambar'])) { ?>
-            <label>Foto Sekarang</label><br>
-            <img src="gambar/<?php echo $menu['gambar']; ?>" width="120"><br>
-        <?php } ?>
-
-        <label>Ganti Foto (boleh dikosongkan)</label><br>
         <input type="file" name="gambar" accept="image/*"><br><br>
 
         <button type="submit" name="simpan">Simpan</button>

@@ -36,8 +36,9 @@ $query = mysqli_query($koneksi,
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <?php include "navbar.php"; ?>
+    
     <h1>Riwayat Transaksi</h1>
-    <p><a href="menu.php">Daftar Menu</a> | <a href="transaksi_baru.php">Transaksi Baru</a></p>
     <table>
         <tr>
             <th>No. Struk</th>

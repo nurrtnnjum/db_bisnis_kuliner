@@ -23,7 +23,7 @@ if(isset($_POST['simpan'])){
     $gambar=$_POST['gambar_lama'];
 
     if(!empty($_FILES['gambar']['name'])){
-        $ext =strlower(pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION));
+        $ext =strtolower(pathinfo($_FILES['gambar']['name'], PATHINFO_EXTENSION));
         $boleh = ['jpg','jpeg','png','webp'];
 
         if (in_array($ext,$boleh)){
@@ -63,6 +63,7 @@ $kategori = mysqli_query($koneksi, "SELECT * FROM kategori");
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <?php include "navbar.php"; ?>
     <h1>Edit Menu</h1>
     <form method ="POST">
         <input type="hidden" name="id_menu" value=" <?php echo $menu['id_menu']; ?>">
