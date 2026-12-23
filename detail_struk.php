@@ -6,7 +6,7 @@ if(!isset($_SESSION['id_karyawan'])){
 }
 include "koneksi.php";
 
-$id =$_GET['id'] ?? 0;
+$id =(int)($_GET['id'] ?? 0);
 
 $stmt = mysqli_prepare($koneksi, "SELECT menu.nama_menu, detail_transaksi.jumlah, detail_transaksi.harga_satuan, detail_transaksi.subtotal
 FROM detail_transaksi 

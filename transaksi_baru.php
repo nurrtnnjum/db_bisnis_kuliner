@@ -6,12 +6,14 @@ if(!isset($_SESSION['id_karyawan'])){
 }
 include "koneksi.php";
 
+$pesan = "";
+
 if(isset($_POST['tambah'])){
     $id_menu = $_POST['id_menu'];
     $jumlah = (int)$_POST['jumlah'];
     
-    if(isset($_SESSION['keranjang'])){
-        $_SESSION['keranjang']=[];
+    if(!isset($_SESSION['keranjang'])){
+        $_SESSION['keranjang'] = [];
     }
     
     if(isset($_SESSION['keranjang'][$id_menu])){
@@ -24,14 +26,18 @@ if(isset($_POST['tambah'])){
     exit;
 }
 
-if(isset($_POST['simpan']) && !empty($_SESSION['keranjang'])){
+if(isset($_POST['simpan'])){
+     if(empty($_SESSION['keranjang'])){
+        $pesan ="Keranjang masih kosong, tambahkan menu dulu";
+}else{
+    }
     $metode = $_POST['metode_pembayaran'];
     $id_karyawan = $_SESSION['id_karyawan'];
 
     $total =0;
     $detail =[];
     foreach($_SESSION['keranjang'] as $id_item =>$qty){
-        $stmt = mysqli_prepare($koneksi, "SELECT harga FROM menu WHERE id_Menu = ?");
+        $stmt = mysqli_prepare($koneksi, "SELECT harga FROM menu WHERE id_menu = ?");
         mysqli_stmt_bind_param($stmt, "i" , $id_item);
         mysqli_stmt_execute($stmt);
         $harga = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['harga'];
@@ -42,8 +48,8 @@ if(isset($_POST['simpan']) && !empty($_SESSION['keranjang'])){
     }
 
        $stmt = mysqli_prepare($koneksi, 
-        "INSERT INTO transaksi (id_karyawan, metode_pembayaran, total_harga) 
-        VALUES (?,?,?)");    
+        "INSERT INTO transaksi (id_karyawan, metode_pembayaran, total_harga, tanggal_transaksi, status_transaksi) 
+        VALUES (?,?,?, NOW(), 'pending')");    
     mysqli_stmt_bind_param($stmt, "isd" , $id_karyawan, $metode, $total);
     mysqli_stmt_execute($stmt);
     $id_transaksi = mysqli_insert_id($koneksi);
@@ -91,10 +97,14 @@ if (!empty($_SESSION['keranjang'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Transaksi Baru</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <?php include "navbar.php"; ?>
     <h1>Transaksi Baru</h1>
+    <?php if($pesan != ""){ ?>
+        <p><b><?php echo $pesan; ?></b></p>
+<?php } ?>
     <?php if (!empty($items)) { ?>
 <table>
     <tr><th>Menu</th><th>Harga</th><th>Jumlah</th><th>Subtotal</th></tr>

@@ -5,6 +5,11 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
     exit;
 }
 
+if($_SESSION['role'] != 'admin') {
+    header("Location: transaksi_baru.php");
+    exit;
+}
+
 include"koneksi.php";
 
 if(isset($_POST['hapus'])){
@@ -32,13 +37,12 @@ JOIN kategori ON menu.id_kategori = kategori.id_kategori");
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Menu</title>
     <link rel="stylesheet" href="style.css">
-    <a href="transaksi_baru.php">Transaksi Baru</a>
-    <a href="kategori.php">Kategori</a>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <?php include "navbar.php"; ?>
     <h1>Daftar Menu</h1>
+    <a href="tambah_menu.php">+ Tambah Menu</a>
     <p>Hallo, <?php echo $_SESSION['nama_karyawan'];?> | <a href="logout.php">Keluar</a></p>
         <table>
         <tr>

@@ -12,6 +12,15 @@ if($_SESSION['role'] != 'admin'){
 
 include "koneksi.php";
 
+if(isset($_POST['hapus_bahan'])){
+    $id = $_POST['id_bahan'];
+    $stmt = mysqli_prepare($koneksi, "DELETE FROM bahan_baku WHERE id_bahan = ?");
+    mysqli_stmt_bind_param($stmt, "i", $id);
+    mysqli_stmt_execute($stmt);
+    header("location: stok.php");
+    exit;
+}
+
 $pesan ="";
 
 if(isset($_POST['tambah_bahan'])){
@@ -86,6 +95,7 @@ $daftar = mysqli_query($koneksi, "SELECT * FROM bahan_baku ORDER BY nama_bahan")
             <th>Minimum</th>
             <th>Status</th>
             <th>Ubah Stok</th>
+            <th>Aksi</th>
         </tr>
         <?php while ($b = mysqli_fetch_assoc($daftar)){
             $menipis = $b['stok'] <= $b['stok_minimum']; ?>
@@ -96,6 +106,12 @@ $daftar = mysqli_query($koneksi, "SELECT * FROM bahan_baku ORDER BY nama_bahan")
                 <td><?php echo number_format($b['stok_minimum'], 2,',','.');?></td>
                 <td>
                     <span class="<?php echo $menipis ? 'menipis' : 'aman'; ?>"></span>
+                </td>
+                <td>
+                    <form method="POST" style="display: inline;">
+                        <input type="hidden" name="id_bahan" value="<?php echo $b['id_bahan']; ?>">
+                        <button type="submit" name="hapus" onclick="return confirm('Yakin hapus bahan ini?')">Hapus</button>
+                    </form>
                 </td>
                 <td>
                     <form method="POST" style="display: inline;">

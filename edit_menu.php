@@ -2,11 +2,11 @@
 session_start();
 
 if(!isset($_SESSION['id_karyawan'])){
-    header("location : login.php");
+    header("location: login.php");
     exit;
 }
 if($_SESSION['role']!= 'admin'){
-    header("location : transaksi_baru.php");
+    header("location: transaksi_baru.php");
     exit;
 }
 
@@ -34,9 +34,9 @@ if(isset($_POST['simpan'])){
 
     $stmt = mysqli_prepare($koneksi, 
     "UPDATE menu SET id_kategori = ?, nama_menu =?, 
-    deskripsi =?, harga =?, status_menu =? WHERE id_menu = ?");
+    deskripsi =?, harga =?, status_menu =?, gamabar =? WHERE id_menu = ?");
 
-    mysqli_stmt_bind_param($stmt, "issdsi", $id_kategori,
+    mysqli_stmt_bind_param($stmt, "issdssi", $id_kategori,
     $nama_menu, $deskripsi, $harga, $status_menu, $id);
     mysqli_stmt_execute($stmt);
 
@@ -86,6 +86,10 @@ $kategori = mysqli_query($koneksi, "SELECT * FROM kategori");
 
         <label>Harga</label><br>
         <input type="number" step="0.01" name="harga" value="<?php echo $menu['harga']; ?>"><br><br>
+
+        <label>Foto Menu (kosongkan jika tidak ganti)</label><br>
+        <input type="file" name="gambar" accept="image/*"><br><br>
+        <input type="hidden" name="gambar_lama" value="<?php echo $menu['gambar']?>">
 
         <label>Status Menu</label><br>
         <select name="status_menu">

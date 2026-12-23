@@ -13,6 +13,19 @@ if($_SESSION['role'] != 'admin'){
 
 include "koneksi.php";
 
+if(isset($_POST['hapus'])){
+    $id = $_POST['id_karyawan'];
+    if($id == $_SESSION['id_karyawan']){
+        $pesan ="Tidak bisa menghapus akun sendiri.";
+    }else{
+        $stmt = mysqli_prepare($koneksi, "DELETE FROM karyawan WHERE id_karyawan = ?");
+        mysqli_stmt_bind_param($stmt, "i", $id);
+        mysqli_stmt_execute($stmt);
+        header("location: karyawan.php");
+        exit;
+    }
+}
+
 $pesan ="";
 
 if(isset($_POST['tambah'])){
@@ -46,7 +59,7 @@ if(isset($_POST['tambah'])){
     }
 }
 
- $daftar = mysqli_query($koneksi, "SELECT nama_karyawan, jabatan, username, role FROM karyawan ORDER BY nama_karyawan");
+ $daftar = mysqli_query($koneksi, "SELECT id_karyawan, nama_karyawan, jabatan, username, role FROM karyawan ORDER BY nama_karyawan");
 ?>
 
 <!DOCTYPE html>
@@ -93,6 +106,7 @@ if(isset($_POST['tambah'])){
             <th>Jabatan</th>
             <th>Username</th>
             <th>Posisi</th>
+            <th>Aksi</th>
         </tr>
         <?php while($k = mysqli_fetch_assoc($daftar)) {?>
         <tr>
@@ -100,6 +114,13 @@ if(isset($_POST['tambah'])){
             <td><?php echo htmlspecialchars($k['jabatan']); ?></td>
             <td><?php echo htmlspecialchars($k['username']); ?></td>
             <td><?php echo ($k['role']); ?></td>
+            <td>
+                <a href="edit_karyawan.php?id=<?php echo $k['id_karyawan']; ?>">Edit</a>
+                <form method="POST" style="display: inline;">
+                    <input type="hidden" name="id_karyawan" value="<?php echo $k['id_karyawan']; ?>">
+                    <button type="submit" name="hapus" onclick="return confirm('Yakin hapus karyawan ini?')">Hapus</button>
+                </form>
+            </td>
         </tr>
     <?php } ?>
     </table>

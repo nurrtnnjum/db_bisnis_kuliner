@@ -1,11 +1,6 @@
 <?php
-session_start();
-if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
-    header("Location: login.php");
-    exit;
-}
-
 include "koneksi.php";
+
 $menu = mysqli_query($koneksi, "SELECT * FROM menu WHERE status_menu = 'tersedia'");
 ?>
 
@@ -50,6 +45,7 @@ $menu = mysqli_query($koneksi, "SELECT * FROM menu WHERE status_menu = 'tersedia
                     <div class="kartu-isi">
                         <h3><?php echo $m['nama_menu'];?></h3>
                         <p class="harga">Rp <?php echo number_format($m['harga'],0,'.','.'); ?></p>
+                        <a href="pesan.php?tambah=<?php echo $m['id_menu']; ?>" class="tombol-pesanan">+ Pesanan</a>
                     </div>
                 </div>
                 <?php } ?>

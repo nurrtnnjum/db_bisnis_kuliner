@@ -83,7 +83,7 @@ $terlaris = mysqli_query($koneksi, "SELECT menu.nama_menu, SUM(detail_transaksi.
     </table>
     <h2 style="margin-top: 30px;">Omzet per Hari</h2>
     <?php foreach ($data as $d){
-        $lebar = ($d['omzet']/$terbesar) * 100; ?>
+        $lebar = $terbesar > 0 ?($d['omzet']/$terbesar) * 100 : 0; ?>
         <div class="baris-grafik">
             <span class="tgl"><?php echo $d['tanggal'];?></span>
         <div class="jalur">

@@ -8,6 +8,8 @@ if (session_status() === PHP_SESSION_NONE) {
         <a href="menu.php">Menu</a>
         <a href="kategori.php">Kategori</a>
         <a href="laporan.php">Laporan</a>
+        <a href="stok.php">Stok</a>
+        <a href="karyawan.php">Karyawan</a>
     <?php } ?>
     <a href="transaksi_baru.php">Transaksi Baru</a>
     <a href="riwayat.php">Riwayat</a>
