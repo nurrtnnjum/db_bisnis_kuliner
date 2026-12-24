@@ -123,6 +123,7 @@ if (!empty($_SESSION['keranjang_publik'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pesan Online</title>
     <link rel=stylesheet href="style.css">
+    <link rel="stylesheet" href="beranda.css">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>

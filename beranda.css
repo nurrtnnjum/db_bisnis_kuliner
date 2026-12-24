@@ -177,3 +177,18 @@ html {
   color: #023302;
   font-weight: bold;
 }
+
+.tombol-pesanan{
+  display: inline;
+  margin-top: 10px;
+  padding: 7px 16px;
+  background-color: #889063;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.tombol-pesanan :hover{
+  filter: brightness(1.1);
+}

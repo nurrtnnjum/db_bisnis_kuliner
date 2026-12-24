@@ -20,6 +20,7 @@ $menu = mysqli_query($koneksi, "SELECT * FROM menu WHERE status_menu = 'tersedia
             <a href="#">Beranda</a>
             <a href="#menu">Menu</a>
             <a href="login.php">Masuk Kasir</a>
+            <a href="pesan.php">Pesanan Saya</a>
         </nav>
     </header>
 
