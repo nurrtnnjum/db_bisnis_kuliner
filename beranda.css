@@ -189,6 +189,6 @@ html {
   font-size: 14px;
 }
 
-.tombol-pesanan :hover{
+.tombol-pesanan:hover{
   filter: brightness(1.1);
 }
