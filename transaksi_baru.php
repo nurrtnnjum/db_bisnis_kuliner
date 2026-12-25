@@ -30,7 +30,6 @@ if(isset($_POST['simpan'])){
      if(empty($_SESSION['keranjang'])){
         $pesan ="Keranjang masih kosong, tambahkan menu dulu";
 }else{
-    }
     $metode = $_POST['metode_pembayaran'];
     $id_karyawan = $_SESSION['id_karyawan'];
 
@@ -45,6 +44,7 @@ if(isset($_POST['simpan'])){
         $sub = $harga * $qty;
         $total += $sub;
         $detail[] = ['id_menu' => $id_item, 'jumlah' => $qty, 'harga' => $harga, 'sub' => $sub];
+        
     }
 
        $stmt = mysqli_prepare($koneksi, 
@@ -64,7 +64,7 @@ if(isset($_POST['simpan'])){
     unset($_SESSION['keranjang']);
     header("Location: riwayat.php");
     exit;
-    
+    }
 }
 
 if(isset($_POST['kosongkan'])){
