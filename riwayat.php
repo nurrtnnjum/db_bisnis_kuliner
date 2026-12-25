@@ -21,6 +21,7 @@ if (isset($_POST['status'])) {
 
 $query = mysqli_query($koneksi, 
     "SELECT transaksi.id_transaksi,transaksi.tanggal_transaksi,karyawan.nama_karyawan,
+    transaksi.nama_pemesan, transaksi.nomor_meja,
     transaksi.metode_pembayaran, transaksi.total_harga, transaksi.status_transaksi
     FROM transaksi
     LEFT JOIN karyawan On transaksi.id_karyawan = karyawan.id_karyawan
