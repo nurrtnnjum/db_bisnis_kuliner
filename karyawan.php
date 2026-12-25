@@ -12,6 +12,7 @@ if($_SESSION['role'] != 'admin'){
 }
 
 include "koneksi.php";
+$pesan ="";
 
 if(isset($_POST['hapus'])){
     $id = $_POST['id_karyawan'];
@@ -25,8 +26,6 @@ if(isset($_POST['hapus'])){
         exit;
     }
 }
-
-$pesan ="";
 
 if(isset($_POST['tambah'])){
     $nama    = trim($_POST['nama_karyawan'] ??'');

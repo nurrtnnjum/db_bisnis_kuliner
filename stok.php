@@ -110,7 +110,7 @@ $daftar = mysqli_query($koneksi, "SELECT * FROM bahan_baku ORDER BY nama_bahan")
                 <td>
                     <form method="POST" style="display: inline;">
                         <input type="hidden" name="id_bahan" value="<?php echo $b['id_bahan']; ?>">
-                        <button type="submit" name="hapus" onclick="return confirm('Yakin hapus bahan ini?')">Hapus</button>
+                        <button type="submit" name="hapus_bahan" onclick="return confirm('Yakin hapus bahan ini?')">Hapus</button>
                     </form>
                 </td>
                 <td>

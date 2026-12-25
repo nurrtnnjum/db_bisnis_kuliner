@@ -34,17 +34,17 @@ if(isset($_POST['simpan'])){
 
     $stmt = mysqli_prepare($koneksi, 
     "UPDATE menu SET id_kategori = ?, nama_menu =?, 
-    deskripsi =?, harga =?, status_menu =?, gamabar =? WHERE id_menu = ?");
+    deskripsi =?, harga =?, status_menu =?, gambar =? WHERE id_menu = ?");
 
     mysqli_stmt_bind_param($stmt, "issdssi", $id_kategori,
-    $nama_menu, $deskripsi, $harga, $status_menu, $id);
+    $nama_menu, $deskripsi, $harga, $status_menu, $gambar, $id);
     mysqli_stmt_execute($stmt);
 
     header("location: menu.php");
     exit;
 }
 
-$id = $_GET['id'];
+$id = (int)($_GET['id'] ?? 0);
 $stmt = mysqli_prepare ($koneksi, "SELECT * FROM menu WHERE id_menu = ?");
 
 mysqli_stmt_bind_param($stmt, "i", $id);
@@ -65,7 +65,7 @@ $kategori = mysqli_query($koneksi, "SELECT * FROM kategori");
 <body>
     <?php include "navbar.php"; ?>
     <h1>Edit Menu</h1>
-    <form method ="POST">
+    <form method ="POST" enctype="multipart/form-data">
         <input type="hidden" name="id_menu" value=" <?php echo $menu['id_menu']; ?>">
 
         <label>Kategori</label>

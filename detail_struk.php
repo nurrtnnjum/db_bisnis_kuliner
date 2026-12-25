@@ -39,10 +39,10 @@ $total = 0;
         </tr>
         <?php while($row = mysqli_fetch_assoc($hasil)){$total += $row ['subtotal'];?>
         <tr>
-            <td><?php echo $row['nama_menu'];?></td>
-            <td><?php echo $row['harga_satuan'];?></td>
+            <td><?php echo htmlspecialchars ($row['nama_menu']);?></td>
+            <td><?php echo number_format ($row['harga_satuan']);?></td>
             <td><?php echo $row['jumlah'];?></td>
-            <td><?php echo $row['subtotal'];?></td>
+            <td><?php echo number_format($row['subtotal']);?></td>
         </tr>
         <?php } ?>
         <tr>

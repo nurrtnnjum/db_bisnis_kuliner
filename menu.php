@@ -5,11 +5,6 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != 'admin') {
     exit;
 }
 
-if($_SESSION['role'] != 'admin') {
-    header("Location: transaksi_baru.php");
-    exit;
-}
-
 include"koneksi.php";
 
 if(isset($_POST['hapus'])){
