@@ -23,7 +23,7 @@ $query = mysqli_query($koneksi,
     "SELECT transaksi.id_transaksi,transaksi.tanggal_transaksi,karyawan.nama_karyawan,
     transaksi.metode_pembayaran, transaksi.total_harga, transaksi.status_transaksi
     FROM transaksi
-    JOIN karyawan On transaksi.id_karyawan = karyawan.id_karyawan
+    LEFT JOIN karyawan On transaksi.id_karyawan = karyawan.id_karyawan
     ORDER BY transaksi.tanggal_transaksi DESC");
 ?>
 
@@ -54,7 +54,14 @@ $query = mysqli_query($koneksi,
         <tr>
             <td><?php echo $row['id_transaksi'];?></td>
             <td><?php echo $row['tanggal_transaksi'];?></td>
-            <td><?php echo $row['nama_karyawan'];?></td>
+            <td>
+                <?php if($row['nama_karyawan'] != ''){
+                    echo htmlspecialchars(($row['nama_karyawan']));
+                }else{
+                    echo htmlspecialchars(($row['nama_pemesan'] ?? '-'));
+                    echo "(Meja" . htmlspecialchars($row['nomor_meja'] ?? '-').")";
+                } ?>
+            </td>
             <td><?php echo $row['metode_pembayaran']; ?></td>
             <td><?php echo $row['status_transaksi']; ?></td>
             <td><?php echo $row['total_harga']; ?></td>
