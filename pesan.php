@@ -37,7 +37,7 @@ if(isset($_POST['kosongkan'])){
     exit;
 }
 
-if(isset($_POST['chekout'])){
+if(isset($_POST['checkout'])){
     $nama_pemesan = trim($_POST['nama_pemesan'] ?? '');
     $nomor_meja   = trim($_POST['nomor_meja'] ?? '');
     $catatan      = trim($_POST['catatan'] ?? '');
@@ -50,9 +50,8 @@ if(isset($_POST['chekout'])){
         $total = 0;
         $detail = [];
         foreach($_SESSION['keranjang_publik'] as $id_item => $qty){
-            $_SESSION['keranjang_publik'] = [
-                1 => 2, 3 => 1
-            ];
+            $_SESSION['keranjang_publik'] = [1 => 2, 3 => 1];
+
             $stmt = mysqli_prepare($koneksi, "SELECT harga FROM menu WHERE id_menu = ? AND status_menu = 'tersedia'");
             mysqli_stmt_bind_param($stmt, "i", $id_item);
             mysqli_stmt_execute($stmt);
@@ -99,7 +98,7 @@ if(isset($_POST['chekout'])){
 
 $menu = mysqli_query($koneksi, "SELECT * FROM menu WHERE status_menu = 'tersedia'");
 
-$item =[];
+$items =[];
 $total =0;
 
 if (!empty($_SESSION['keranjang_publik'])) {
@@ -122,7 +121,7 @@ if (!empty($_SESSION['keranjang_publik'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pesan Online</title>
-    <link rel=stylesheet href="style.css">
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="beranda.css">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -144,7 +143,7 @@ if (!empty($_SESSION['keranjang_publik'])) {
         </option>
     <?php } ?>
          </select>
-         <LAbel>jumlah</LAbel>
+         <Label>jumlah</Label>
         <input type="number" name="jumlah" min="1" value="1">
         <button type="submit" name="tambah">
             Tambah ke Keranjang
@@ -181,6 +180,7 @@ if (!empty($_SESSION['keranjang_publik'])) {
                     <b>Rp <?php echo number_format($total, 0, ',', '.'); ?></b>
                 </td>
             </tr>
+        </table>
             <form method="POST" class="form-menu">
                 <label>Nama Pemesan</label>
                 <input type="text" name="nama_pemesan" required>
@@ -189,7 +189,7 @@ if (!empty($_SESSION['keranjang_publik'])) {
                 <input type="text" name="nomor_meja" required>
 
                 <label>Catatan (Opsional)</label>
-                <input type="text" name="catatan" required>
+                <input type="text" name="catatan">
 
                 <button type="submit" name="checkout">Checkout</button>
             </form>
@@ -199,6 +199,5 @@ if (!empty($_SESSION['keranjang_publik'])) {
             <?php } else{?>
                 <p>Keranjang masih kosong.</p>
             <?php } ?>     
-        </table>
 </body>
 </html>
