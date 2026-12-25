@@ -50,8 +50,6 @@ if(isset($_POST['checkout'])){
         $total = 0;
         $detail = [];
         foreach($_SESSION['keranjang_publik'] as $id_item => $qty){
-            $_SESSION['keranjang_publik'] = [1 => 2, 3 => 1];
-
             $stmt = mysqli_prepare($koneksi, "SELECT harga FROM menu WHERE id_menu = ? AND status_menu = 'tersedia'");
             mysqli_stmt_bind_param($stmt, "i", $id_item);
             mysqli_stmt_execute($stmt);

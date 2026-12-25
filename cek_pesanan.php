@@ -22,6 +22,7 @@ $trx = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
         <label>No. Struk</label>
         <input type="number" name="id" value="<?php echo $id; ?>">
         <button type="submit">Cek</button>
+    </form>
 
         <?php if($trx){?>
         <table>
@@ -31,14 +32,15 @@ $trx = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
                 <th>Total</th>
                 <th>Status</th>
             </tr>
-            <td><?php echo htmlspecialchars($trx['nama_pemesan']);?></td>
-            <td><?php echo htmlspecialchars($trx['nomor_meja']);?></td>
-            <td><?php echo htmlspecialchars($trx['total_harga'], 0, ',', '.');?></td>
-            <td><b><?php echo $trx['nama_pemesan'];?></b></td>
+            <tr>
+                <td><?php echo htmlspecialchars($trx['nama_pemesan']);?></td>
+                <td><?php echo htmlspecialchars($trx['nomor_meja']);?></td>
+                <td>Rp <?php echo number_format($trx['total_harga'], 0, ',', '.');?></td>
+                <td><b><?php echo $trx['status_transaksi'];?></b></td>
+            </tr>
         </table>
         <?php }elseif($id > 0) { ?>
             <p>Pesanan tidak di temukan</p>
     <?php } ?>
-    </form>
 </body>
 </html>
