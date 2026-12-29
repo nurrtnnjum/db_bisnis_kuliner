@@ -4,6 +4,30 @@ include "koneksi.php";
 
 $pesan = "";
 
+if(isset($_GET['tambah'])){
+    $id_menu = (int)$_GET['tambah'];
+
+    $stmt = mysqli_prepare($koneksi, "SELECT id_menu FROM menu WHERE id_menu = ? AND status_menu = 'tersedia'");
+    mysqli_stmt_bind_param($stmt, "i", $id_menu);
+    mysqli_stmt_execute($stmt);
+
+    if(mysqli_num_rows(mysqli_stmt_get_result($stmt))>0){
+        if(!isset($_SESSION['keranjang_publik'])){;
+            $_SESSION['keranjang_publik']= [];
+        }
+        $sekarang = $_SESSION['keranjang_publik'][$id_menu] ?? 0;
+        $_SESSION['keranjang_publik'][$id_menu]= min($sekarang+ 1,20);
+        }
+
+        $tujuan=(isset($_GET['kembali'])&& $_GET['kembali']=='menu')
+            ?"beranda.php#menu"
+            : "pesan.php";
+
+        header("location: $tujuan");
+        exit;
+
+}
+
 if(isset($_POST['tambah'])){
     $id_menu = (int)$_POST['id_menu'];
     $jumlah  = (int)$_POST['jumlah'];
@@ -14,13 +38,14 @@ if(isset($_POST['tambah'])){
     $_SESSION['keranjang_publik'] = []; 
     }
 
-    if(isset($_SESSION['keranjang_publik'][$id_menu])){
-        $_SESSION['keranjang_publik'][$id_menu] += $jumlah;
-    }else{
-        $_SESSION['keranjang_publik'][$id_menu] = $jumlah;
-    }
+    $sekarang=$_SESSION['keranjang_publik'][$id_menu] ?? 0;
+    $_SESSION['keranjang_publik'][$id_menu] = min ($sekarang + $jumlah, 20);
 
-    header("location: pesan.php");
+    if(isset($_GET['kembali'])&&$_GET['kembali']==='beranda'){
+        header("location: beranda,php#menu");
+    }else{
+        header("location: pesan.php");
+    }
     exit;
 }
 
@@ -35,6 +60,7 @@ if(isset($_POST['kosongkan'])){
     unset($_SESSION['keranjang_publik']);
     header("location: pesan.php");
     exit;
+    
 }
 
 if(isset($_POST['checkout'])){
