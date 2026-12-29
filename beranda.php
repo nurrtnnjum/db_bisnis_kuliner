@@ -1,7 +1,9 @@
 <?php
+session_start();
 include "koneksi.php";
 
 $menu = mysqli_query($koneksi, "SELECT * FROM menu WHERE status_menu = 'tersedia'");
+$jumlah_item = array_sum($_SESSION['keranjang_publik']??[]);
 ?>
 
 <!DOCTYPE html>
@@ -44,13 +46,16 @@ $menu = mysqli_query($koneksi, "SELECT * FROM menu WHERE status_menu = 'tersedia
                         <div class="tanpa-foto"></div>
                     <?php } ?>
                     <div class="kartu-isi">
-                        <h3><?php echo $m['nama_menu'];?></h3>
+                        <h3 title="<?php echo htmlspecialchars($m['nama_menu']); ?>"><?php echo htmlspecialchars($m['nama_menu']); ?></h3>
                         <p class="harga">Rp <?php echo number_format($m['harga'],0,'.','.'); ?></p>
-                        <a href="pesan.php?tambah=<?php echo $m['id_menu']; ?>" class="tombol-pesanan">+ Pesanan</a>
+                        <a href="pesan.php?tambah=<?php echo $m['id_menu']; ?>&kembali=beranda" class="tombol-pesanan">Pesan</a>
                     </div>
                 </div>
                 <?php } ?>
         </div>
     </section>
+    <?php if($jumlah_item > 0){?>
+        <a href="pesan.php" class="bar-keranjang">Pesananmu : <?php echo $jumlah_item;?> item &rarr; Lihat dan Checkout</a>
+    <?php } ?>
 </body>
 </html>

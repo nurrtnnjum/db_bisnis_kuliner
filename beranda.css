@@ -10,7 +10,7 @@ body {
   color: #1f3d2b;
 }
 
-navbar {
+.navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -96,7 +96,7 @@ navbar {
     flex-direction: column-reverse;
     text-align: center;
   }
-  .hero-foto h1 {
+  .hero-teks h1 {
     font-size: 36px;
   }
 }
@@ -140,15 +140,18 @@ html {
 
 .grid-menu {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 24px;
 }
 
 .kartu {
+  display: flex;
+  flex-direction: column;
   background: #e4eeea;
   border-radius: 13px;
   overflow: hidden;
   box-shadow: 0 5px 12px rgb(123, 80, 5);
+  transition: transform 0.3s
 }
 
 .kartu:hover {
@@ -158,29 +161,40 @@ html {
 .kartu img,
 .tanpa-foto{
   width: 100%;
-  height: 200px;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 1/1;
+  object-fit: contain;
+  background: #d9e8d0;
+  border-bottom: 1px solid #c3d3b8;
   display: block;
 }
 
 .kartu-isi {
-  padding: 14px 16px;
-  display: block;
-  height: auto;
-  margin: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
 }
 .kartu-isi h3 {
-  font-size: 18px;
+  font-size: 16px;
+  line-height: 1.3;
+  min-height: 2.6em;
   margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .harga {
   color: #023302;
   font-weight: bold;
+  margin-bottom: 10px;
 }
 
 .tombol-pesanan{
-  display: inline;
-  margin-top: 10px;
+  display: inline-block;
+  margin-top: auto;
+  align-self: flex-start;
   padding: 7px 16px;
   background-color: #889063;
   color: white;
@@ -191,4 +205,26 @@ html {
 
 .tombol-pesanan:hover{
   filter: brightness(1.1);
+}
+.bar-keranjang {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #1f3d2b;
+  color: #eef8cd;
+  padding: 12px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  z-index: 50;
+}
+@media (max-width: 900px) {
+  .grid-menu { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .grid-menu { grid-template-columns: 1fr; }
+  .bagian-menu { padding: 20px; }
 }
