@@ -74,8 +74,9 @@ body {
   object-fit: cover;
   border-radius: 50%;
   border: 8px solid #eef8cd;
-  box-shadow: 0 0 0 16px rgb(238, 248, 205, 0.25),
-              0 30px 60px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 0 0 16px rgb(238, 248, 205, 0.25),
+    0 30px 60px rgba(0, 0, 0, 0.55);
   position: relative;
   top: 70px;
   animation: melayang 2s ease-in-out infinite;
@@ -157,7 +158,7 @@ html {
   border-radius: 13px;
   overflow: hidden;
   box-shadow: 0 5px 12px rgb(123, 80, 5);
-  transition: transform 0.3s
+  transition: transform 0.3s;
 }
 
 .kartu:hover {
@@ -165,7 +166,7 @@ html {
 }
 
 .kartu img,
-.tanpa-foto{
+.tanpa-foto {
   width: 100%;
   height: auto;
   aspect-ratio: 1/1;
@@ -197,7 +198,7 @@ html {
   margin-bottom: 10px;
 }
 
-.tombol-pesanan{
+.tombol-pesanan {
   display: inline-block;
   margin-top: auto;
   align-self: flex-start;
@@ -209,23 +210,25 @@ html {
   font-size: 14px;
 }
 
-.tombol-pesanan:hover{
+.tombol-pesanan:hover {
   filter: brightness(1.1);
 }
-.atas { 
-  background-image: linear-gradient(rgba(20, 40, 28, 0.75), rgba(20, 40, 28, 0.75)),
-                    url("gambar/latar.jpeg");
+.atas {
+  background-image:
+    linear-gradient(rgba(20, 40, 28, 0.75), rgba(20, 40, 28, 0.75)),
+    url("gambar/latar.jpeg");
   background-size: cover;
   background-position: center;
-  color: #eef8cd; 
+  color: #eef8cd;
 }
 .atas .navbar nav a,
 .atas .hero-teks h1 {
-  color: #eef8cd; 
+  color: #eef8cd;
 }
-.atas .deskripsi { 
-  background: rgba(255, 255, 255, 0.12); 
-  color: #eef8cd; }
+.atas .deskripsi {
+  background: rgba(255, 255, 255, 0.12);
+  color: #eef8cd;
+}
 
 .keunggulan,
 .info {
@@ -234,8 +237,13 @@ html {
   gap: 24px;
   padding: 40px 60px;
 }
-.keunggulan { background: #ffffff; text-align: center; }
-.info       { background: #d9e8d0; }
+.keunggulan {
+  background: #ffffff;
+  text-align: center;
+}
+.info {
+  background: #d9e8d0;
+}
 
 .unggul i {
   display: inline-block;
@@ -246,8 +254,12 @@ html {
   background: #cfe0b5;
   font-size: 30px;
 }
-.unggul h3 { margin: 12px 0 6px; }
-.info h3   { margin-bottom: 6px; }
+.unggul h3 {
+  margin: 12px 0 6px;
+}
+.info h3 {
+  margin-bottom: 6px;
+}
 
 .footer {
   background: #1f3d2b;
@@ -271,10 +283,16 @@ html {
   z-index: 50;
 }
 @media (max-width: 900px) {
-  .grid-menu { grid-template-columns: repeat(3, 1fr); }
+  .grid-menu {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media (max-width: 560px) {
-  .grid-menu { grid-template-columns: 1fr; }
-  .bagian-menu { padding: 20px; }
+  .grid-menu {
+    grid-template-columns: 1fr;
+  }
+  .bagian-menu {
+    padding: 20px;
+  }
 }

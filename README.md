@@ -3,7 +3,8 @@
 
 ### Sistem Informasi Pemesanan dan Pengelolaan Rumah Makan Berbasis Web
 
-\<p align="center">   \*\*Dapur Nusantara\*\* merupakan aplikasi berbasis web yang dikembangkan untuk membantu proses pemesanan makanan dan pengelolaan operasional rumah makan secara lebih praktis, terstruktur, dan efisien. \</p>
+Websites **Dapur Nusantara** merupakan aplikasi berbasis web yang dikembangkan untuk membantu proses pemesanan makanan dan pengelolaan operasional rumah makan secara lebih praktis, terstruktur, dan efisien. 
+Selain itu, websites ini di buat untuk memenuhi syarat UAS pada matakuliah Web Pemprograman, jadi mohon maaf apabila websites ini masih belum sempurna.🙏 
 
 ---
 
